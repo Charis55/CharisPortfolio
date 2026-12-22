@@ -37,14 +37,23 @@ export const Navbar = ({ activeSection, onNavigate }) => {
     );
 };
 
-export const Hero = () => {
+export const Hero = ({ onNavigate }) => {
+    const handleDiscoverClick = (e) => {
+        e.preventDefault();
+        if (onNavigate) {
+            onNavigate('about');
+        }
+    };
+
     return (
         <section id="hero" className="hero-section">
             <div className="hero-content reveal">
                 <h1 className="hero-title">Charis Obunezi.</h1>
                 <p className="hero-subtitle">Software Engineer. Full Stack & Mobile Developer. Problem Solver.</p>
                 <div className="hero-cta">
-                    <a href="projects" className="btn btn-primary">Discover My Work</a>
+                    <a href="#about" className="btn btn-primary" onClick={handleDiscoverClick}>
+                        Discover My Work
+                    </a>
                 </div>
             </div>
             <div className="glow glow-1"></div>
@@ -233,23 +242,4 @@ export const Projects = () => {
                     </a>
                     <div className="project-card glass-card reveal fade-delay-4">
                         <h3>Tervis</h3>
-                        <p>A native Android fitness tracker with live GPS route tracking, barcode-based nutrition logging, and Firebase-backed cloud sync.</p>
-                        <span className="view-link">In Development</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-};
-
-export const Footer = () => {
-    return (
-        <footer className="glass">
-            <div className="footer-content">
-                <p>&copy; 2026 Charis Obunezi. All Rights Reserved.</p>
-                <p className="ref-text">References available upon request.</p>
-                <p className="location-text">Abuja, Nigeria</p>
-            </div>
-        </footer>
-    );
-};
+                        <p>A native Android fitness tracker with live GPS route tracking, barcode-based nutrition logging, and Firebase-backed cloud sync.
