@@ -44,7 +44,7 @@ export const Hero = () => {
                 <h1 className="hero-title">Charis Obunezi.</h1>
                 <p className="hero-subtitle">Software Engineer. Full Stack & Mobile Developer. Problem Solver.</p>
                 <div className="hero-cta">
-                    <a href="about" className="btn btn-primary">Discover My Work</a>
+                    <a href="#projects" className="btn btn-primary">Discover My Work</a>
                 </div>
             </div>
             <div className="glow glow-1"></div>
