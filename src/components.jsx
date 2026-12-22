@@ -18,7 +18,7 @@ export const Navbar = ({ activeSection, onNavigate }) => {
                 <a href="#hero" className="logo" onClick={(e) => handleNavClick(e, '#hero')}>
                     <img src="/logo.png" alt="CharisCorp Logo" className="nav-logo" />
                 </a>
-                
+
                 <div className={`mobile-menu-icon ${isMobileMenuOpen ? 'open' : ''}`} onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
                     <span></span>
                     <span></span>
@@ -242,4 +242,23 @@ export const Projects = () => {
                     </a>
                     <div className="project-card glass-card reveal fade-delay-4">
                         <h3>Tervis</h3>
-                        <p>A native Android fitness tracker with live GPS route tracking, barcode-based nutrition logging, and Firebase-backed cloud sync.
+                        <p>A native Android fitness tracker with live GPS route tracking, barcode-based nutrition logging, and Firebase-backed cloud sync.</p>
+                        <span className="view-link">In Development</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export const Footer = () => {
+    return (
+        <footer className="glass">
+            <div className="footer-content">
+                <p>&copy; 2026 Charis Obunezi. All Rights Reserved.</p>
+                <p className="ref-text">References available upon request.</p>
+                <p className="location-text">Abuja, Nigeria</p>
+            </div>
+        </footer>
+    );
+};
