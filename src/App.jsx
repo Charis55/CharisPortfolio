@@ -47,21 +47,21 @@ function App() {
     const handleWheel = (e) => {
       // Don't intercept scroll if scrolling quickly or inside transitions
       if (isScrolling.current) return;
-      
+
       const activeSectionEl = document.getElementById(sections[activeIndex].id);
       let isScrollable = false;
       if (activeSectionEl) {
           // Check if section actually needs internal scrolling
           const overflowY = window.getComputedStyle(activeSectionEl).overflowY;
-          isScrollable = (overflowY === 'auto' || overflowY === 'scroll') && 
+          isScrollable = (overflowY === 'auto' || overflowY === 'scroll') &&
                                activeSectionEl.scrollHeight > activeSectionEl.clientHeight + 5;
-          
+
           if (isScrollable) {
               const isAtTop = activeSectionEl.scrollTop <= 5;
               const isAtBottom = Math.abs(activeSectionEl.scrollHeight - activeSectionEl.scrollTop - activeSectionEl.clientHeight) <= 5;
-              
+
               // If user is trying to scroll down but has not reached the bottom yet, let native scroll work
-              if (e.deltaY > 0 && !isAtBottom) return; 
+              if (e.deltaY > 0 && !isAtBottom) return;
               // If user is trying to scroll up but has not reached the top yet, let native scroll work
               if (e.deltaY < 0 && !isAtTop) return;
           }
@@ -75,7 +75,7 @@ function App() {
           isScrolling.current = true;
           setDirection(1);
           setActiveIndex(prev => prev + 1);
-          setTimeout(() => { isScrolling.current = false }, 600); 
+          setTimeout(() => { isScrolling.current = false }, 600);
         }
       } else if (e.deltaY < -threshold) {
         if (activeIndex > 0) {
@@ -88,25 +88,29 @@ function App() {
     };
 
     window.addEventListener('wheel', handleWheel, { passive: false });
-    
-    let touchStartY = 0;
+
+    let touchStartY = null;
     const handleTouchStart = (e) => {
-        touchStartY = e.touches[0].clientY;
+        // Ignore pinch gestures (2+ fingers)
+        touchStartY = e.touches.length === 1 ? e.touches[0].clientY : null;
     };
     const handleTouchMove = (e) => {
-        if (isScrolling.current) return;
+        if (isScrolling.current || touchStartY === null || e.touches.length > 1) return;
+        // Don't change slides while the page is pinch-zoomed in
+        if (window.visualViewport && window.visualViewport.scale > 1.01) return;
+
         const touchEndY = e.touches[0].clientY;
         const deltaY = touchStartY - touchEndY;
-        
+
         const activeSectionEl = document.getElementById(sections[activeIndex].id);
         if (activeSectionEl) {
             const overflowY = window.getComputedStyle(activeSectionEl).overflowY;
-            const isScrollable = (overflowY === 'auto' || overflowY === 'scroll') && 
+            const isScrollable = (overflowY === 'auto' || overflowY === 'scroll') &&
                                  activeSectionEl.scrollHeight > activeSectionEl.clientHeight + 5;
             if (isScrollable) {
                 const isAtTop = activeSectionEl.scrollTop <= 5;
                 const isAtBottom = Math.abs(activeSectionEl.scrollHeight - activeSectionEl.scrollTop - activeSectionEl.clientHeight) <= 5;
-                
+
                 if (deltaY > 0 && !isAtBottom) return;
                 if (deltaY < 0 && !isAtTop) return;
             }
@@ -206,9 +210,9 @@ function App() {
     <>
       <BackgroundGraphics activeIndex={activeIndex} />
       <AntigravityCanvas />
-      <Navbar 
-        activeSection={sections[activeIndex].id} 
-        onNavigate={handleNavigate} 
+      <Navbar
+        activeSection={sections[activeIndex].id}
+        onNavigate={handleNavigate}
       />
       <div className="slideshow-container">
           <AnimatePresence initial={false} custom={direction} mode="popLayout">
